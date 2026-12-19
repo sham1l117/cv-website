@@ -64,6 +64,7 @@
       <ul class="links" id="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#certifications">Certifications</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
@@ -177,6 +178,59 @@
           <h3>Version control</h3>
           <ul class="tags">
             <li>Git</li><li>GitHub</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects & labs -->
+    <section class="sec wrap" id="projects" aria-labelledby="proj-h">
+      <div class="sec-head reveal">
+        <h2 id="proj-h">Projects &amp; labs</h2>
+      </div>
+      <div class="sec-body projects">
+        <article class="project reveal">
+          <p class="kind">Project · Linux</p>
+          <h3>servermon-bot</h3>
+          <p>A Telegram bot that monitors an Ubuntu 22.04 / 24.04 server. It sends alerts about resources, services, the system journal, Docker containers, pending reboots, failed SSH logins and TLS certificates, and answers commands with server status.</p>
+          <ul class="points">
+            <li>Runs under systemd as an unprivileged user; each privileged command is allowlisted in sudoers.</li>
+            <li>System commands run without a shell, with timeouts and a minimal environment; the bot token is redacted from logs.</li>
+            <li>Logs to journald; tested with pytest, with system calls mocked.</li>
+          </ul>
+          <ul class="tags">
+            <li>Python</li><li>Ubuntu Server</li><li>systemd</li><li>sudoers</li><li>journald</li><li>Docker</li><li>pytest</li>
+          </ul>
+          <p class="repo">Private repository</p>
+        </article>
+        <article class="project reveal">
+          <p class="kind">Project · Automation</p>
+          <h3>DevOps roadmap tracker</h3>
+          <p>A local web app that turns my DevOps learning roadmap into daily tasks, tracks progress and study time, and sends reminders through a Telegram bot.</p>
+          <ul class="points">
+            <li>Data kept locally in SQLite, with automatic daily backups.</li>
+            <li>Scheduled reminders run on Cloudflare Workers, so they arrive even when the computer is off.</li>
+            <li>Windows autostart scripts; Telegram bot bound to a single chat.</li>
+          </ul>
+          <ul class="tags">
+            <li>Python</li><li>SQLite</li><li>Telegram Bot API</li><li>Cloudflare Workers</li>
+          </ul>
+          <p class="repo">Private repository</p>
+        </article>
+        <article class="project reveal">
+          <p class="kind">Lab · Networking</p>
+          <h3>Cisco networking lab</h3>
+          <p>Rebuilt Packet Tracer labs on real Cisco equipment, configuring switches, L3 switches and routers through the IOS CLI.</p>
+          <ul class="tags">
+            <li>Cisco IOS CLI</li><li>Packet Tracer</li><li>PNETLab</li><li>Switches</li><li>L3 switches</li><li>Routers</li>
+          </ul>
+        </article>
+        <article class="project reveal">
+          <p class="kind">Lab · Windows Server</p>
+          <h3>Windows Server lab</h3>
+          <p>Hands-on lab work installing and configuring Windows Server roles and services.</p>
+          <ul class="tags">
+            <li>AD DS</li><li>DNS</li><li>Group Policy</li><li>Remote Desktop Services</li><li>AD CS</li>
           </ul>
         </article>
       </div>
