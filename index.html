@@ -211,34 +211,13 @@
           </ul>
           <p class="repo">Private repository</p>
         </article>
-        <article class="project reveal">
-          <p class="kind">Lab · Cisco Packet Tracer</p>
-          <h3>Small office network</h3>
-          <p>A network for a three-department office (Management, Sales, IT) with a server room, built around an L3 core switch and access switches, then rebuilt on real Cisco equipment through the IOS CLI.</p>
-          <ul class="points">
-            <li>Separate VLANs per department, plus server and management VLANs; 802.1Q trunks between switches.</li>
-            <li>Inter-VLAN routing on the L3 switch (SVIs); DHCP pools for each VLAN, with exclusions for servers and printers.</li>
-            <li>STP with a defined root bridge on the core switch; PortFast and BPDU Guard on access ports.</li>
-            <li>Port Security (sticky MAC, violation shutdown) on user ports; unused ports shut down and moved to a parking VLAN.</li>
-            <li>Switches managed only over SSH on the management VLAN; CDP/LLDP used to verify the topology.</li>
-          </ul>
+        <article class="project wide reveal">
+          <p class="kind">Lab · Cisco equipment</p>
+          <h3>Hands-on labs on real Cisco equipment</h3>
+          <p>Built small topologies on physical Cisco switches, L3 switches and routers, configured through the IOS CLI, and rebuilt Packet Tracer labs on real equipment.</p>
+          <p class="sub">Technologies practised in these labs</p>
           <ul class="tags">
-            <li>VLAN</li><li>802.1Q</li><li>Inter-VLAN Routing</li><li>DHCP</li><li>STP</li><li>Port Security</li><li>SSH</li><li>LLDP/CDP</li>
-          </ul>
-        </article>
-        <article class="project reveal">
-          <p class="kind">Lab · Cisco Packet Tracer</p>
-          <h3>Head office and branch with internet access</h3>
-          <p>Two sites connected over a WAN link, with internet access through an ISP router.</p>
-          <ul class="points">
-            <li>OSPF (single area) between the head-office L3 switch, the edge routers and the branch, with passive interfaces on user networks.</li>
-            <li>PAT on the edge router for internet access; static NAT to publish an internal web server.</li>
-            <li>Extended ACLs: Sales cannot reach the management network, and only IT can open SSH sessions to network devices.</li>
-            <li>IPv4 addressing planned with subnetting (VLSM); IPv6 addresses added on the core links for dual-stack testing.</li>
-            <li>Syslog and SNMP pointed at a monitoring server; traffic checked in Packet Tracer simulation mode.</li>
-          </ul>
-          <ul class="tags">
-            <li>OSPF</li><li>NAT/PAT</li><li>ACL</li><li>Subnetting</li><li>IPv4/IPv6</li><li>Syslog</li><li>SNMP</li>
+            <li>VLAN</li><li>Inter-VLAN Routing</li><li>OSPF</li><li>STP</li><li>ACL</li><li>NAT</li><li>Port Security</li><li>LLDP/CDP</li><li>Cisco IOS CLI</li><li>Packet Tracer</li><li>PNETLab</li>
           </ul>
         </article>
         <article class="project wide reveal">
