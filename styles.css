@@ -279,12 +279,22 @@ strong { color: var(--ink); font-weight: 600; }
 .issuer { font: 600 17px/1.3 var(--head); }
 .date { font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .cert-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.date a { color: var(--blue-2); }
+.date a:hover { text-decoration: underline; }
+.cert-list li { border-bottom: 1px solid var(--line); }
 .cert {
-  display: flex; align-items: flex-start; gap: 14px; padding: 18px 24px;
-  border-bottom: 1px solid var(--line);
+  display: flex; align-items: flex-start; gap: 14px; height: 100%; padding: 18px 24px;
   transition: background 0.25s var(--ease);
 }
 .cert:hover { background: rgba(91, 155, 255, 0.05); }
+.cert-text { flex: 1; }
+.verify {
+  flex: none; display: inline-flex; align-items: center; gap: 4px; margin-top: 2px;
+  font-size: 13px; color: var(--ink-3);
+  transition: color 0.2s, transform 0.25s var(--ease);
+}
+.verify::after { content: "↗"; }
+.cert:hover .verify { color: var(--blue-2); transform: translate(2px, -1px); }
 .cert strong { display: block; font-weight: 500; font-size: 15.5px; line-height: 1.4; }
 .cert small { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-3); }
 .badge {
@@ -392,3 +402,4 @@ strong { color: var(--ink); font-weight: 600; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .load, .js .reveal, .js .name .line > span { opacity: 1; transform: none; }
 }
+.nw { white-space: nowrap; }
