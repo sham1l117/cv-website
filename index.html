@@ -212,19 +212,50 @@
           <p class="repo">Private repository</p>
         </article>
         <article class="project reveal">
-          <p class="kind">Lab · Networking</p>
-          <h3>Cisco networking lab</h3>
-          <p>Rebuilt Packet Tracer labs on real Cisco equipment, configuring switches, L3 switches and routers through the IOS CLI.</p>
+          <p class="kind">Lab · Cisco Packet Tracer</p>
+          <h3>Small office network</h3>
+          <p>A network for a three-department office (Management, Sales, IT) with a server room, built around an L3 core switch and access switches, then rebuilt on real Cisco equipment through the IOS CLI.</p>
+          <ul class="points">
+            <li>Separate VLANs per department, plus server and management VLANs; 802.1Q trunks between switches.</li>
+            <li>Inter-VLAN routing on the L3 switch (SVIs); DHCP pools for each VLAN, with exclusions for servers and printers.</li>
+            <li>STP with a defined root bridge on the core switch; PortFast and BPDU Guard on access ports.</li>
+            <li>Port Security (sticky MAC, violation shutdown) on user ports; unused ports shut down and moved to a parking VLAN.</li>
+            <li>Switches managed only over SSH on the management VLAN; CDP/LLDP used to verify the topology.</li>
+          </ul>
           <ul class="tags">
-            <li>Cisco IOS CLI</li><li>Packet Tracer</li><li>PNETLab</li><li>Switches</li><li>L3 switches</li><li>Routers</li>
+            <li>VLAN</li><li>802.1Q</li><li>Inter-VLAN Routing</li><li>DHCP</li><li>STP</li><li>Port Security</li><li>SSH</li><li>LLDP/CDP</li>
           </ul>
         </article>
         <article class="project reveal">
-          <p class="kind">Lab · Windows Server</p>
-          <h3>Windows Server lab</h3>
-          <p>Hands-on lab work installing and configuring Windows Server roles and services.</p>
+          <p class="kind">Lab · Cisco Packet Tracer</p>
+          <h3>Head office and branch with internet access</h3>
+          <p>Two sites connected over a WAN link, with internet access through an ISP router.</p>
+          <ul class="points">
+            <li>OSPF (single area) between the head-office L3 switch, the edge routers and the branch, with passive interfaces on user networks.</li>
+            <li>PAT on the edge router for internet access; static NAT to publish an internal web server.</li>
+            <li>Extended ACLs: Sales cannot reach the management network, and only IT can open SSH sessions to network devices.</li>
+            <li>IPv4 addressing planned with subnetting (VLSM); IPv6 addresses added on the core links for dual-stack testing.</li>
+            <li>Syslog and SNMP pointed at a monitoring server; traffic checked in Packet Tracer simulation mode.</li>
+          </ul>
           <ul class="tags">
-            <li>AD DS</li><li>DNS</li><li>Group Policy</li><li>Remote Desktop Services</li><li>AD CS</li>
+            <li>OSPF</li><li>NAT/PAT</li><li>ACL</li><li>Subnetting</li><li>IPv4/IPv6</li><li>Syslog</li><li>SNMP</li>
+          </ul>
+        </article>
+        <article class="project wide reveal">
+          <p class="kind">Lab · Windows Server</p>
+          <h3>Windows Server domain for an office</h3>
+          <p>A virtual company domain on VMware / VirtualBox: two Windows Server machines and Windows 10/11 clients joined to the domain.</p>
+          <ul class="points">
+            <li>Installed Windows Server and promoted a domain controller with AD DS; integrated DNS with forward and reverse lookup zones.</li>
+            <li>Organizational units for each department; users and security groups created in bulk with PowerShell from a CSV file.</li>
+            <li>Group Policy: password and account lockout policy, mapped network drives by department, desktop restrictions for regular users.</li>
+            <li>Shared folders with NTFS permissions assigned through security groups.</li>
+            <li>Remote Desktop Services (Session Host) for remote access, limited to a dedicated AD group.</li>
+            <li>AD CS enterprise root CA; computer certificates issued automatically through Group Policy auto-enrollment.</li>
+            <li>Kerberos and LDAP behaviour checked with Wireshark during domain logons.</li>
+          </ul>
+          <ul class="tags">
+            <li>Windows Server</li><li>AD DS</li><li>DNS</li><li>Group Policy</li><li>PowerShell</li><li>RDS</li><li>AD CS</li><li>Kerberos</li><li>LDAP</li><li>VMware</li><li>VirtualBox</li>
           </ul>
         </article>
       </div>
