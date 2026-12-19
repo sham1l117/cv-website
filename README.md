@@ -9,7 +9,6 @@ Plain HTML, CSS and JavaScript with no build step or dependencies (only the Inte
 - `index.html` — page content and SEO metadata
 - `styles.css` — layout, dark theme and animations
 - `script.js` — navigation, scroll reveal and the copy-email button
-- `photo.jpg` — portrait
 
 ## Run locally
 
