@@ -3,6 +3,10 @@
   const menu = document.querySelector('.menu');
   const links = document.getElementById('nav-links');
   const navLinks = [...links.querySelectorAll('a')];
+  const AZ = window.I18N_AZ || { TEXT: {}, HTML: {}, UI: {} };
+  const UI_EN = { menuOpen: 'Open menu', menuClose: 'Close menu', language: 'Language', copied: 'Email address copied.' };
+  let lang = 'en';
+  const t = (key) => (lang === 'az' && AZ.UI[key]) || UI_EN[key];
 
   // Header background once the page scrolls
   const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
@@ -12,7 +16,7 @@
   // Mobile menu
   const setMenu = (open) => {
     menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-label', t(open ? 'menuClose' : 'menuOpen'));
     links.classList.toggle('open', open);
   };
   menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
@@ -61,7 +65,7 @@
     const email = copyBtn.dataset.email;
     try {
       await navigator.clipboard.writeText(email);
-      status.textContent = 'Email address copied.';
+      status.textContent = t('copied');
     } catch {
       status.textContent = email;
     }
@@ -70,4 +74,49 @@
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Language switch (English text lives in the HTML; Azerbaijani in i18n.js)
+  const htmlNodes = [...document.querySelectorAll('[data-i18n]')].map((el) => [el, el.innerHTML]);
+  const textNodes = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => {
+      const p = n.parentElement;
+      if (!p || p.closest('script, style, [data-i18n]') || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (AZ.TEXT[n.nodeValue.trim()]) textNodes.push([n, n.nodeValue]);
+  }
+  const langButtons = [...document.querySelectorAll('.lang button')];
+  const langGroup = document.querySelector('.lang');
+
+  const setLang = (next, remember) => {
+    lang = next === 'az' ? 'az' : 'en';
+    const az = lang === 'az';
+    textNodes.forEach(([n, en]) => { n.nodeValue = az ? AZ.TEXT[en.trim()] : en; });
+    htmlNodes.forEach(([el, en]) => { el.innerHTML = az && AZ.HTML[el.dataset.i18n] ? AZ.HTML[el.dataset.i18n] : en; });
+    document.documentElement.lang = lang;
+    langButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    langGroup.setAttribute('aria-label', t('language'));
+    menu.setAttribute('aria-label', t(menu.getAttribute('aria-expanded') === 'true' ? 'menuClose' : 'menuOpen'));
+    status.textContent = '';
+    if (remember) {
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      try {
+        const url = new URL(location.href);
+        if (az) url.searchParams.set('lang', 'az'); else url.searchParams.delete('lang');
+        history.replaceState(null, '', url);
+      } catch (e) {}
+    }
+  };
+  langButtons.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+
+  let start = 'en';
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    start = q === 'az' || q === 'en' ? q : (localStorage.getItem('lang') || ((navigator.language || '').slice(0, 2) === 'az' ? 'az' : 'en'));
+  } catch (e) {}
+  setLang(start, false);
+  document.documentElement.classList.remove('az-pending');
 }

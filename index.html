@@ -28,7 +28,21 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
 
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    (function () {
+      var d = document.documentElement, l = 'en';
+      d.classList.add('js');
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        l = q === 'az' || q === 'en' ? q : (localStorage.getItem('lang') || ((navigator.language || '').slice(0, 2) === 'az' ? 'az' : 'en'));
+      } catch (e) {}
+      if (l === 'az') {
+        d.lang = 'az';
+        d.classList.add('az-pending');
+        setTimeout(function () { d.classList.remove('az-pending'); }, 1500);
+      }
+    })();
+  </script>
 
   <script type="application/ld+json">
   {
@@ -67,6 +81,10 @@
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="az" aria-pressed="false">AZ</button>
+      </div>
     </nav>
   </header>
 
@@ -104,8 +122,8 @@
       <div class="sec-body about">
         <div class="prose reveal">
           <p>I'm a Computer Engineering student at Odlar Yurdu University and also study Cybersecurity and Network at STEP IT Academy. My hands-on lab work covers Windows Server administration, Cisco networking along the CCNA certification track, and Linux.</p>
-          <p>I'm especially interested in <strong>Linux administration</strong> and keep building on it in my lab work with Debian, Ubuntu Server and AlmaLinux.</p>
-          <p>I'm looking for an entry-level <strong>System Administrator</strong> role, with the goal of growing into <strong>DevOps</strong> — CI/CD, containerization and cloud infrastructure.</p>
+          <p data-i18n="about2">I'm especially interested in <strong>Linux administration</strong> and keep building on it in my lab work with Debian, Ubuntu Server and AlmaLinux.</p>
+          <p data-i18n="about3">I'm looking for an entry-level <strong>System Administrator</strong> role, with the goal of growing into <strong>DevOps</strong> — CI/CD, containerization and cloud infrastructure.</p>
         </div>
       </div>
     </section>
@@ -359,6 +377,7 @@
     <a href="#hero">Back to top</a>
   </footer>
 
+  <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
